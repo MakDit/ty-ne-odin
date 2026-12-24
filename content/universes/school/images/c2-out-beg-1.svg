@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="5" cy="5" r="3.2" fill="#1d1a2b" opacity=".22"/></pattern>
+<radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".28"/></radialGradient>
+</defs>
+<rect width="1600" height="900" fill="#ffd34d"/><rect width="1600" height="900" fill="url(#dots)"/>
+<rect x="520" y="30" width="560" height="840" rx="60" fill="#1d1a2b" stroke="#1d1a2b" stroke-width="8"/>
+<rect x="546" y="100" width="508" height="720" rx="18" fill="#eef3fb"/>
+<rect x="546" y="100" width="508" height="80" rx="18" fill="#3d7be0"/><circle cx="600" cy="140" r="24" fill="#fff"/><rect x="640" y="126" width="200" height="26" rx="10" fill="#fff" opacity=".85"/>
+<rect x="750" y="58" width="100" height="16" rx="8" fill="#333"/><rect x="650" y="250" width="380" height="80" rx="22" fill="#cfe0ff" stroke="#1d1a2b" stroke-width="3"/><rect x="670" y="270" width="330" height="12" rx="6" fill="#b8c2d4"/><rect x="730" y="360" width="300" height="54" rx="22" fill="#cfe0ff" stroke="#1d1a2b" stroke-width="3"/><rect x="750" y="380" width="250" height="12" rx="6" fill="#b8c2d4"/><rect x="570" y="460" width="220" height="54" rx="22" fill="#fff" stroke="#1d1a2b" stroke-width="3"/><rect x="590" y="480" width="170" height="12" rx="6" fill="#b8c2d4"/><circle cx="850" cy="486" r="26" fill="#ffd34d" stroke="#1d1a2b" stroke-width="3"/><path d="M837 480.8 q5.2 -7.8 10.4 0 M852.6 480.8 q5.2 -7.8 10.4 0" stroke="#1d1a2b" stroke-width="3" fill="none"/><path d="M835.7 488.6 h28.6 q-2.6 15.6 -14.3 15.6 q-11.700000000000001 0 -14.3 -15.6z" fill="#7a1f2b"/><rect x="570" y="550" width="160" height="40" rx="20" fill="#fff" stroke="#1d1a2b" stroke-width="3"/>
+<rect width="1600" height="900" fill="#c48a45" opacity=".16" style="mix-blend-mode:multiply"/>
+<rect width="1600" height="900" fill="url(#vig)"/>
+<g><rect x="1330" y="848" width="250" height="34" rx="17" fill="#fff" opacity=".8"/><text x="1455" y="872" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#555">ВРЕМЕННЫЙ РИСУНОК</text></g>
+</svg>
