@@ -1,0 +1,130 @@
+{
+  "id": "school",
+  "title": "Школа",
+  "description": "7 «Б» обычной школы: коридор на перемене, столовая, чат класса и дом.",
+  "cover": "cover.svg",
+  "characters": {
+    "dima": {
+      "name": "Дима",
+      "role": "ученик 7 «Б»",
+      "color": "#2f6fd6",
+      "portrait": "images/portrait-dima.svg"
+    },
+    "olya": {
+      "name": "Оля",
+      "role": "одноклассница",
+      "color": "#2e8b57",
+      "portrait": "images/portrait-olya.svg"
+    },
+    "pasha": {
+      "name": "Паша",
+      "role": "одноклассник",
+      "color": "#c0392b",
+      "portrait": "images/portrait-pasha.svg"
+    },
+    "vitalik": {
+      "name": "Виталик",
+      "role": "друг Паши, 7 «Б»",
+      "color": "#6b6455"
+    },
+    "sveta": {
+      "name": "Света",
+      "role": "подруга Паши, 7 «Б»",
+      "color": "#8e3f78"
+    },
+    "teacher": {
+      "name": "Ирина Сергеевна",
+      "role": "классный руководитель",
+      "color": "#8a4f45",
+      "portrait": "images/portrait-teacher.svg"
+    },
+    "mom": {
+      "name": "Мама",
+      "role": "мама Димы",
+      "color": "#b07d1e",
+      "portrait": "images/portrait-mom.svg"
+    },
+    "dad": {
+      "name": "Папа",
+      "role": "папа Димы",
+      "color": "#4f6a3a"
+    },
+    "brother": {
+      "name": "Брат",
+      "role": "брат Димы",
+      "color": "#3c5a8a"
+    },
+    "olyaMom": {
+      "name": "Мама Оли",
+      "role": "мама Оли",
+      "color": "#9a5b2e"
+    },
+    "pe": {
+      "name": "Учитель физкультуры",
+      "role": "учитель физкультуры",
+      "color": "#2f6b6b"
+    },
+    "psychologist": {
+      "name": "Школьный психолог",
+      "role": "школьный психолог",
+      "color": "#6a4fa0"
+    }
+  },
+  "heroes": [
+    {
+      "character": "dima",
+      "playable": true,
+      "tagline": "Ему 13. Уже несколько недель одноклассники дразнят его и смеются над ним.",
+      "issue": {
+        "cover": "images/cover-dima.webp",
+        "quote": "Почему опять я?"
+      }
+    },
+    {
+      "character": "olya",
+      "playable": false,
+      "tagline": "Видит, что происходит с Димой, и не знает, стоит ли вмешиваться.",
+      "issue": {
+        "cover": "images/cover-olya.webp",
+        "quote": "Я всё видела."
+      }
+    },
+    {
+      "character": "pasha",
+      "playable": false,
+      "tagline": "Тот, кто дразнит. Почему он так поступает — и может ли остановиться?",
+      "issue": {
+        "cover": "images/cover-pasha.webp",
+        "quote": "Да это просто шутка!"
+      }
+    },
+    {
+      "character": "vitalik",
+      "playable": false,
+      "tagline": "Всегда рядом с Пашей. Никогда не начинает первым.",
+      "issue": {
+        "cover": "images/cover-vitalik.webp",
+        "quote": "Я просто стоял рядом."
+      }
+    },
+    {
+      "character": "sveta",
+      "playable": false,
+      "tagline": "Снимает, пересылает, ставит лайк. Один клик — и это видит вся школа.",
+      "issue": {
+        "cover": "images/cover-sveta.webp",
+        "quote": "Все уже видели."
+      }
+    },
+    {
+      "character": "teacher",
+      "playable": false,
+      "tagline": "Классный руководитель. Как заметить травлю и прекратить её?"
+    },
+    {
+      "character": "mom",
+      "playable": false,
+      "tagline": "Мама Димы. Как поддержать ребёнка и что делать дальше?"
+    }
+  ]
+}

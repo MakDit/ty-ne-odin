@@ -1,0 +1,9 @@
+/* All of the trainer's styles, in the order they must apply. Later files
+   override earlier ones: layout-v2.css has to come after theme-ink.css.
+   Keep them together here instead of importing them one by one in main.js:
+   styles shared with the editor get split into a separate file on build,
+   which loads first and loses to theme-ink.css. */
+@import './styles.css';
+@import './theme-ink.css';
+@import './layout-v2.css';
+@import './home-issues.css';

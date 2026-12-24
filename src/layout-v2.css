@@ -1,0 +1,433 @@
+/* ================================================================== LAYOUT v2 (approved 2026-12-16)
+   Mockups: mockups/ink-v2/. Full-screen episode art with the episode strip on
+   top of it, phones landscape-only, key moment with any number of answers. */
+
+/* ---------------------------------------------------------------- episodes: the art is the screen */
+.page--stage {
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  overflow: hidden;
+}
+.main.main--stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.stage2 {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+}
+.stage2__slide,
+.slide2 {
+  position: absolute;
+  inset: 0;
+}
+.slide2.is-moving {
+  animation: slide2In 0.35s ease-out both;
+}
+@keyframes slide2In {
+  from { opacity: 0; transform: translateX(calc(var(--dir, 0) * 24px)); }
+}
+.slide2__art {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+.slide2--summary .slide2__art {
+  object-fit: contain;
+  object-position: 75% 50%;
+}
+
+/* caption panel, top left, like a comic narration box */
+.cap2 {
+  position: absolute;
+  top: clamp(12px, 3vh, 28px);
+  left: clamp(52px, 6.5vw, 100px);
+  max-width: min(480px, 42vw);
+  background: #fff;
+  color: #000;
+  border: 4px solid #000;
+  padding: 16px 22px 20px;
+  box-shadow: 7px 7px 0 #000;
+}
+.cap2__who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font: 18px/1.15 'Pangolin', 'Balsamiq Sans', system-ui, sans-serif;
+}
+.cap2__who img {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border: 2px solid #000;
+  background: #fff;
+}
+.cap2__title {
+  margin: 0 0 10px;
+  font: 400 clamp(32px, 4.4vw, 56px) / 0.98 'Russo One', system-ui, sans-serif;
+  letter-spacing: 0;
+  color: #000;
+}
+.cap2__sum {
+  margin: 0 0 18px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.cap2__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+/* page-turn arrows on the screen edges */
+.stage2__turn {
+  position: absolute;
+  top: 42%;
+  translate: 0 -50%;
+  z-index: 2;
+  width: 56px;
+  height: 88px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: #fff;
+  color: #000;
+  border: 4px solid #000;
+  cursor: pointer;
+}
+.stage2__turn svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stage2__turn--prev { left: 0; border-left: 0; }
+.stage2__turn--next { right: 0; border-right: 0; }
+.stage2__turn:hover:not(:disabled) { background: var(--accent); color: #fff; }
+.stage2__turn:disabled { opacity: 0.35; cursor: default; }
+
+/* the hero's episodes as small panels on top of the art */
+.stage2__strip {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(10px, 2.5vh, 22px);
+  translate: -50% 0;
+  z-index: 2;
+  max-width: calc(100% - 140px);
+  overflow-x: auto;
+  background: #fff;
+  border: 4px solid #000;
+  padding: 10px;
+}
+.stage2__strip ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 12px;
+}
+.mini2 {
+  position: relative;
+  width: 168px;
+  height: 96px;
+  display: flex;
+  align-items: flex-end;
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+  color: #000;
+  border: 3px solid #000;
+  cursor: pointer;
+  text-align: left;
+}
+.mini2 img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+}
+.mini2 span {
+  position: relative;
+  max-width: 100%;
+  background: #fff;
+  border-top: 3px solid #000;
+  border-right: 3px solid #000;
+  padding: 3px 8px;
+  font: 16px/1.1 'Pangolin', 'Balsamiq Sans', system-ui, sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mini2 i { font-style: normal; }
+.mini2 b { font: 400 16px/1 'Russo One', system-ui, sans-serif; margin-right: 5px; }
+.mini2:hover img { opacity: 0.85; }
+.mini2[aria-current='true'] { outline: 4px solid var(--accent); outline-offset: 0; }
+.mini2[aria-current='true'] img { opacity: 1; }
+.mini2[aria-current='true'] span { background: var(--accent); color: #fff; border-color: var(--accent); }
+.mini2--end {
+  width: 120px;
+  justify-content: center;
+  align-items: center;
+  background: #e6e6e6;
+}
+.mini2--end span { border: 0; background: none; white-space: normal; text-align: center; }
+
+.stage2__adults {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  font: 600 14px/1 var(--font-body, system-ui);
+  color: #000;
+  background: #fff;
+  border: 2px solid #000;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.stage2__adults:hover { text-decoration: underline; }
+
+/* narrow but not a phone on its side: strip goes full width */
+@media (max-width: 1000px) and (min-height: 501px) {
+  .mini2 { width: 120px; height: 76px; }
+  .stage2__adults { top: 12px; bottom: auto; }
+}
+
+/* phones held sideways */
+@media (orientation: landscape) and (max-height: 500px) {
+  .cap2 { top: 10px; left: 52px; max-width: 330px; padding: 8px 12px 12px; border-width: 3px; box-shadow: 4px 4px 0 #000; }
+  .cap2__who { font-size: 14px; margin-bottom: 4px; }
+  .cap2__who img { width: 24px; height: 24px; }
+  .cap2__title { font-size: 30px; margin-bottom: 4px; }
+  .cap2__sum { font-size: 13px; line-height: 1.35; margin-bottom: 10px; }
+  .cap2 .btn--big { font-size: 1rem; padding: 0.45rem 1rem; }
+  .cap2 .badge { font-size: 0.75rem; }
+  .stage2__turn { width: 38px; height: 64px; border-width: 3px; }
+  .stage2__turn svg { width: 20px; height: 20px; }
+  .stage2__strip { bottom: 8px; padding: 5px; border-width: 3px; max-width: calc(100% - 200px); }
+  .stage2__strip ol { gap: 6px; }
+  .mini2 { width: 92px; height: 52px; border-width: 2px; }
+  .mini2 span { padding: 2px 6px; border-width: 2px; font-size: 14px; }
+  .mini2 span i { display: none; }
+  .mini2 b { font-size: 14px; margin: 0; }
+  .mini2--end { width: 70px; }
+  .mini2--end span i { display: inline; font-size: 12px; }
+  .stage2__adults { font-size: 11px; padding: 4px 6px; right: 8px; bottom: 8px; }
+}
+
+/* ---------------------------------------------------------------- key moment: frame on top, answers underneath */
+@media (orientation: landscape) and (min-height: 501px) {
+  .choice {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: stretch;
+  }
+  .choice .navbtn--prev { grid-row: 1 / 3; align-self: center; }
+  .choice__frame { grid-column: 2; grid-row: 1; min-height: 0; }
+  .choice__panel { grid-column: 2; grid-row: 2; max-height: none; overflow: visible; padding-top: 0.6rem; }
+  .options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .options[data-count='1'] { grid-template-columns: minmax(0, 1fr); }
+  .options[data-count='2'],
+  .options[data-count='4'],
+  .options[data-count='5'],
+  .options[data-count='6'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .options[data-count] .option { height: 100%; }
+}
+/* phones on their side: frame left, answers in a scrolling column on the right */
+@media (orientation: landscape) and (max-height: 500px) {
+  .choice__panel { max-height: 100%; overflow-y: auto; }
+  .options { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------------------------------------------------------------- phones: landscape only */
+.rotate2 { display: none; }
+.rotate-hint { display: none !important; } /* the player's own hint is replaced by this one */
+@media (orientation: portrait) and (max-width: 600px) {
+  .rotate2 {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 32px;
+    text-align: center;
+    background: #fff;
+    color: #000;
+  }
+  .rotate2 svg { width: 150px; height: 150px; }
+  .rotate2__new { fill: var(--accent); }
+  .rotate2 h2 { margin: 0; font: 400 30px/1.05 'Russo One', system-ui, sans-serif; }
+  .rotate2 p { margin: 0; font: 20px/1.3 'Pangolin', 'Balsamiq Sans', system-ui, sans-serif; max-width: 18em; }
+  body:has(.rotate2) { overflow: hidden; }
+}
+
+/* ---------------------------------------------------------------- ink look: white paper, plain thin header */
+:root[data-theme='ink'] {
+  --paper: #ffffff;
+}
+:root[data-theme='ink'] body {
+  background-image: none;
+}
+:root[data-theme='ink'] .topbar .theme-btn,
+:root[data-theme='ink'] .topbar [data-modal='about'] {
+  display: none;
+}
+:root[data-theme='ink'] .topbar {
+  padding-block: 0.5rem;
+  border-bottom: 3px solid #000;
+  background: #fff;
+}
+.modal__theme { margin: 1rem 0; }
+
+/* titles in Russo One, as in the approved mockups (beats the ink theme's h1 rule) */
+:root .stage2 .cap2__title,
+:root[data-theme='ink'] .stage2 .cap2__title {
+  font-family: 'Russo One', system-ui, sans-serif;
+  font-weight: 400;
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .page--stage .topbar { padding-block: 0.25rem; }
+  .page--stage .topbar .btn-icon { width: 2rem; height: 2rem; }
+  .page--stage .topbar .brand__name { font-size: 1rem; }
+  .page--stage .topbar .link-btn--help { padding: 0.3rem 0.7rem; font-size: 0.85rem; }
+  .choice .option { font-size: 0.85rem; padding-block: 0.4rem; }
+  .choice__prompt { font-size: 1rem; }
+}
+
+/* clean solid ink lines instead of the wobbly edge (Mike, 2026-12-16) */
+:root[data-theme='ink'] .panel::before,
+:root[data-theme='ink'] .modal__panel::before {
+  filter: none;
+  border-width: 3px;
+  border-radius: 0;
+}
+:root[data-theme='ink'] .panel,
+:root[data-theme='ink'] .modal__panel { border-radius: 0; }
+:root[data-theme='ink'] .frame::after {
+  filter: none;
+  border: clamp(3px, 0.45cqw, 5px) solid #000;
+  outline: none;
+}
+
+/* phones on their side: a small caption so the art stays visible (Mike, 2026-12-16) */
+@media (orientation: landscape) and (max-height: 500px) {
+  .cap2 { top: 8px; left: 46px; max-width: min(250px, 36vw); padding: 6px 10px 8px; border-width: 2px; box-shadow: 3px 3px 0 #000; }
+  .cap2__who { font-size: 11px; margin-bottom: 2px; }
+  .cap2__who img { display: none; }
+  .cap2__title { font-size: 20px; margin-bottom: 3px; }
+  .cap2__sum { font-size: 11px; line-height: 1.3; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .cap2 .btn--big { font-size: 0.8rem; padding: 0.3rem 0.7rem; }
+  .cap2 .badge { display: none; }
+  .stage2__strip { padding: 4px; border-width: 2px; }
+  .mini2 { width: 72px; height: 42px; }
+  .mini2--end { width: 56px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  :root .page--stage .topbar { padding: 4px 12px; min-height: 0; border-bottom-width: 2px; }
+  :root .page--stage .topbar .btn-icon,
+  :root .page--stage .topbar .brand__mark { width: 26px; height: 26px; min-height: 0; font-size: 0.9rem; }
+  :root .page--stage .topbar .brand__name { font-size: 0.9rem; }
+  :root .page--stage .topbar .link-btn--help { padding: 3px 10px; font-size: 0.8rem; min-height: 0; }
+}
+
+/* key-moment question: bold Russo One, like the mockup (Mike, 2026-12-16) */
+:root .choice__prompt,
+:root[data-theme='ink'] .choice__prompt {
+  font-family: 'Russo One', system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* the summary is always shown in full; the caption grows, and only if it would
+   run into the episode strip does it scroll inside itself (Mike, 2026-12-16) */
+.cap2 { max-height: calc(100% - 170px); overflow-y: auto; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .cap2 { max-width: min(320px, 44vw); max-height: calc(100% - 70px); }
+  .cap2__sum { display: block; -webkit-line-clamp: unset; overflow: visible; }
+}
+
+/* caption bottom-left (opposite "Для взрослых"), episode strip moves to the top (Mike, 2026-12-16) */
+.cap2 { top: auto; bottom: clamp(12px, 3vh, 28px); max-height: calc(100% - 170px); }
+.stage2__strip { bottom: auto; top: clamp(10px, 2.5vh, 22px); }
+@media (orientation: landscape) and (max-height: 500px) {
+  .cap2 { top: auto; bottom: 8px; max-height: calc(100% - 76px); }
+  .stage2__strip { bottom: auto; top: 6px; }
+}
+
+/* v2.1 layout (Mike, 2026-12-16): episode strip at the top with the arrows on
+   its sides; the description is a wide band along the bottom. */
+.stage2__strip { display: flex; align-items: center; gap: 10px; }
+.cap2 {
+  left: clamp(12px, 2vw, 28px);
+  right: 170px;
+  bottom: clamp(12px, 2.5vh, 24px);
+  max-width: 1100px;
+  max-height: 34%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'who who' 'title meta' 'sum meta';
+  column-gap: 28px;
+  align-items: center;
+  padding: 14px 24px 16px;
+}
+.cap2__who { grid-area: who; }
+.cap2__title { grid-area: title; margin-bottom: 6px; font-size: clamp(28px, 3.4vw, 46px); }
+.cap2__sum { grid-area: sum; margin: 0; max-width: 70ch; }
+.cap2__meta { grid-area: meta; flex-direction: column; align-items: flex-end; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .stage2__strip { gap: 5px; }
+  .cap2 { left: 8px; right: 112px; bottom: 8px; max-width: none; max-height: 45%; column-gap: 12px; padding: 6px 12px 8px; }
+  .cap2__title { font-size: 20px; margin-bottom: 2px; }
+}
+/* "Для взрослых" removed from the carousel for now: the band runs edge to edge */
+.cap2 { right: clamp(12px, 2vw, 28px); max-width: none; }
+@media (orientation: landscape) and (max-height: 500px) { .cap2 { right: 8px; } }
+
+/* ---------------------------------------------------------------- focus on the speaker ("camera": true on a case) */
+.frame--cam .cam {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+  transition: transform 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+.frame--cam .cam > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.frame--cam .bubble { transition: opacity 0.35s 0.3s; }
+.frame--cam .bubble.is-hidden { opacity: 0; transition-delay: 0s; }
+.frame--cam .bubble.is-dim { opacity: 0.55; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .frame--cam .cam { transition: none; }
+}
+
+/* bubble options from the editor: text size, bold, italic, black bubble */
+.bubble[style*='--fs'] { font-size: calc(clamp(11px, 1.7cqw, 23px) * var(--fs)); }
+.bubble.is-bold .bubble__in { font-weight: 700; }
+.bubble.is-italic .bubble__in { font-style: italic; }
+.bubble.is-ink .bubble__in { background: #111; color: #fff; border-color: #111; }
+.bubble.is-ink .bubble__who { background: #fff; color: #111; }
+.bubble.is-ink .bubble__in::after { filter: brightness(0); }

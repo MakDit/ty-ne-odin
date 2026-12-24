@@ -1,0 +1,23 @@
+{
+  "name": "bullying-awareness-comic-trainer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "preview": "vite preview",
+    "placeholders": "node tools/make-placeholders.mjs",
+    "validate": "node tools/validate-content.mjs",
+    "build": "node tools/validate-content.mjs && vite build"
+  },
+  "dependencies": {
+    "@fontsource/balsamiq-sans": "^5.0.0",
+    "@fontsource/onest": "^5.3.1",
+    "@fontsource/pangolin": "^5.3.1",
+    "@fontsource/russo-one": "^5.0.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

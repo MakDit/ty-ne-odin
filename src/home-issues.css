@@ -1,0 +1,67 @@
+/* ================================================================== HOME: noise intro + rack of issues
+   Mockup: mockups/home-issues/ (approved by Mike 2026-12-18). One comic issue
+   per hero; the first visit opens with insults piling up, then quiet. */
+@font-face { font-family: 'Neucha'; src: url('./fonts/neucha-cyrillic-400-normal.woff2') format('woff2'); unicode-range: U+0400-04FF; font-display: swap; }
+@font-face { font-family: 'Neucha'; src: url('./fonts/neucha-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+
+/* ---------------------------------------------------------------- rack */
+.issues { position: absolute; inset: 0; display: flex; flex-direction: column; padding: clamp(6px, 2vh, 20px) clamp(14px, 3vw, 40px) clamp(6px, 1.6vh, 16px); background: #fff; color: #111; }
+.rack { flex: 1; min-height: 0; position: relative; container-type: size; touch-action: pan-y; }
+.cv {
+  --h: min(100cqh - 10px, 100cqw * 0.42);
+  position: absolute; left: 50%; top: 50%; height: var(--h); aspect-ratio: 2 / 3;
+  background: #fff; border: 3px solid #111; box-shadow: 6px 6px 0 #111;
+  display: flex; flex-direction: column; overflow: hidden; cursor: pointer; padding: 0; text-align: left; color: #111;
+  transition: transform 0.45s cubic-bezier(0.3, 1.2, 0.5, 1), opacity 0.45s;
+  transform: translate(-50%, -50%) translateX(var(--x, 0px)) scale(var(--s, 1)) rotate(var(--rot, 0deg));
+}
+.cv:focus-visible { outline: 4px solid var(--accent, #0f7a6f); outline-offset: 4px; }
+.cv__mast { background: #111; color: #fff; font: calc(var(--h) * 0.085) / 1 'Russo One', system-ui, sans-serif; padding: 0.28em 0.2em 0.2em; text-align: center; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; }
+.cv__meta { display: flex; justify-content: space-between; font: calc(var(--h) * 0.03) / 1 'Onest', system-ui, sans-serif; padding: 0.5em 0.7em; border-bottom: 2px solid #111; text-transform: uppercase; letter-spacing: 0.06em; }
+.cv__art { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+.cv__art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
+.cv__name { font: calc(var(--h) * 0.1) / 1 'Russo One', system-ui, sans-serif; padding: 0.12em 0.25em 0; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+.cv__sub { font: calc(var(--h) * 0.042) / 1.2 'Neucha', 'Pangolin', sans-serif; padding: 0 0.6em 0.6em; display: flex; justify-content: space-between; align-items: flex-end; gap: 0.5em; }
+.cv__bb { position: absolute; top: 6%; right: 5%; background: #fff; border: 2.5px solid #111; border-radius: 12px; font: calc(var(--h) * 0.042) / 1.15 'Neucha', 'Pangolin', sans-serif; padding: 0.35em 0.6em; max-width: 58%; }
+.cv__bb::after { content: ''; position: absolute; left: 18%; bottom: -13px; width: 15px; height: 13px; background: #111; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.cv__bb::before { content: ''; position: absolute; left: calc(18% + 3px); bottom: -8px; width: 9px; height: 9px; background: #fff; clip-path: polygon(0 0, 100% 0, 0 100%); z-index: 1; }
+.cv__star {
+  position: absolute; left: 4%; bottom: 6%; width: calc(var(--h) * 0.2); aspect-ratio: 1; background: var(--accent, #0f7a6f); color: #fff;
+  display: grid; place-items: center; text-align: center; font: calc(var(--h) * 0.03) / 1 'Russo One', system-ui, sans-serif; text-transform: uppercase; padding: 0; line-height: 1.1;
+  clip-path: polygon(50% 0, 61% 16%, 79% 7%, 80% 27%, 98% 31%, 87% 47%, 100% 62%, 81% 68%, 82% 88%, 63% 83%, 50% 100%, 38% 84%, 19% 90%, 19% 69%, 0 63%, 13% 48%, 2% 31%, 21% 27%, 22% 8%, 39% 16%);
+  transform: rotate(-10deg);
+}
+.cv--soon .cv__art img { filter: grayscale(1) contrast(0.7) brightness(1.1); }
+.cv__stamp { position: absolute; left: 62%; top: 80%; transform: translate(-50%, -50%) rotate(-14deg); border: 4px solid #111; background: #fff; font: calc(var(--h) * 0.075) / 1 'Russo One', system-ui, sans-serif; padding: 0.15em 0.5em; letter-spacing: 0.08em; text-transform: uppercase; }
+.rack__arr { position: absolute; top: 50%; transform: translateY(-50%); z-index: 50; width: clamp(36px, 7vh, 54px); aspect-ratio: 1; border-radius: 50%; border: 3px solid #111; background: #fff; color: #111; font: clamp(18px, 3.4vh, 28px) / 1 'Russo One', system-ui, sans-serif; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.rack__arr--prev { left: 0; } .rack__arr--next { right: 0; }
+.issues__under { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding-top: clamp(6px, 1.8vh, 16px); }
+.issues__hook { margin: 0; font: clamp(13px, 2.4vh, 20px) / 1.25 'Neucha', 'Pangolin', sans-serif; max-width: 26em; }
+.issues__go { font: clamp(15px, 3vh, 24px) 'Russo One', system-ui, sans-serif; color: #fff; background: var(--accent, #0f7a6f); border: 3px solid #111; border-radius: 999px; padding: 0.4em 1.4em; box-shadow: 4px 4px 0 #111; text-decoration: none; white-space: nowrap; }
+.issues__go.is-soon { background: #fff; color: #777; border-color: #999; box-shadow: none; font-family: 'Neucha', 'Pangolin', sans-serif; pointer-events: none; }
+.issues__about { justify-self: end; font: clamp(12px, 2.2vh, 16px) 'Onest', system-ui, sans-serif; color: #111; text-decoration: underline; background: none; border: 0; cursor: pointer; }
+
+/* ---------------------------------------------------------------- noise intro */
+.noise { position: fixed; inset: 0; background: #000; z-index: 150; overflow: hidden; transition: opacity 0.8s; }
+.noise.is-gone { opacity: 0; pointer-events: none; }
+.noise__b {
+  position: absolute; background: #fff; color: #111; border: 3px solid #fff; border-radius: 14px; font: var(--fs, 3vh) / 1.15 'Neucha', 'Pangolin', sans-serif;
+  padding: 0.35em 0.7em; white-space: nowrap; opacity: 0;
+  transform: translate(-50%, -50%) rotate(var(--r)) scale(0.2);
+  transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.6, 1), opacity 0.12s;
+}
+.noise__b::after { content: ''; position: absolute; left: var(--tl, 20%); bottom: -14px; width: 16px; height: 14px; background: #fff; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.noise__b.is-on { transform: translate(-50%, -50%) rotate(var(--r)) scale(1); opacity: 1; }
+.noise__b.is-dim { filter: brightness(0.55); }
+.noise__b.is-off { transition: transform 0.5s ease-in, opacity 0.5s ease-in; transform: translate(-50%, calc(-50% + 40px)) rotate(var(--r)) scale(0.85); opacity: 0; }
+.noise__calm { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #fff; opacity: 0; transition: opacity 1s; }
+.noise__calm.is-on { opacity: 1; }
+.noise__calm b { display: block; font: clamp(40px, 11vh, 110px) / 1 'Russo One', system-ui, sans-serif; }
+.noise__calm span { display: block; margin-top: 0.6em; font: clamp(16px, 3.4vh, 30px) 'Neucha', 'Pangolin', sans-serif; opacity: 0.85; }
+.noise__skip { position: absolute; right: 20px; bottom: 16px; color: #aaa; font: 14px 'Onest', system-ui, sans-serif; background: none; border: 0; cursor: pointer; padding: 8px; }
+/* while the intro waits for a phone to be turned, the rotate screen is black too */
+body.noise-on .rotate2 { background: #000; color: #fff; }
+/* "reduce motion" (Windows: animation effects off): no pop or fall, bubbles only fade */
+.noise--calm .noise__b,
+.noise--calm .noise__b.is-on,
+.noise--calm .noise__b.is-off { transform: translate(-50%, -50%) rotate(var(--r)); transition: opacity 0.4s; }
