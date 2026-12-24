@@ -503,6 +503,8 @@ async function renderCases(uid, hid, focus) {
   const back = (await startPath()) === base ? '/' : `/w/${encodeURIComponent(uid)}`;
   const color = escapeHtml(c.color || '#888');
   const coverOf = (sl) => (sl.kind === 'case' ? asset(uni.folder, sl.cs.cover || sl.cs.frames?.[0]?.image) : c.portrait ? asset(uni.folder, c.portrait) : '');
+  // Small picture for the strip: phones shrink a full-size ink drawing into black specks.
+  const thumbOf = (sl) => (sl.cs.thumb ? asset(uni.folder, sl.cs.thumb) : coverOf(sl));
   // The episode art fills the screen; a caption panel, edge arrows and a
   // strip of small episode panels sit on top of it.
   page(
@@ -518,7 +520,7 @@ async function renderCases(uid, hid, focus) {
           const mark = p?.best ? ' ★' : p?.done ? ' ✓' : '';
           const label = sl.kind === 'case' ? `${ui('caseNumber', { n: sl.n })}: ${title}` : title;
           return `<li><button class="mini2 ${sl.kind === 'summary' ? 'mini2--end' : ''}" data-n="${i}" aria-label="${escapeHtml(label)}">
-            ${sl.kind === 'case' ? `<img src="${coverOf(sl)}" alt="" loading="lazy"/>` : ''}
+            ${sl.kind === 'case' ? `<img src="${thumbOf(sl)}" alt="" loading="lazy"/>` : ''}
             <span>${sl.kind === 'case' ? `<b>${sl.n}</b>` : ''}<i>${escapeHtml(title)}</i>${mark}</span></button></li>`;
         })
         .join('')}</ol></nav>
