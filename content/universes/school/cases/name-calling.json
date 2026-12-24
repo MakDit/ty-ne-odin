@@ -5,6 +5,7 @@
   "title": "Прозвище",
   "summary": "Каждое утро в коридоре Паша с друзьями встречает Диму обидным прозвищем.",
   "cover": "images/c1-corridor.webp",
+  "thumb": "images/c1-thumb.webp",
   "frames": [
     {
       "image": "images/c1-corridor.webp",
