@@ -1,0 +1,138 @@
+/* ================================================================== PHONES HELD SIDEWAYS (2026-12-26)
+   Browser bars leave only 280-340px of height, so nothing gets a row of its
+   own: the header becomes loose buttons in the corners, and the story frame
+   uses the full height with its controls in the empty space at the sides.
+   Everything keeps clear of the notch (safe-area insets). */
+.fs-btn { display: none; }
+.fs-btn svg { width: 60%; height: 60%; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.fs-btn__out { display: none; }
+:fullscreen .fs-btn__in { display: none; }
+:fullscreen .fs-btn__out { display: inline; }
+.homesteps { margin: 0.8rem 0 0; padding-left: 1.4rem; }
+.homesteps li { margin-bottom: 0.45rem; }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --sl: env(safe-area-inset-left, 0px);
+    --sr: env(safe-area-inset-right, 0px);
+    --sb: env(safe-area-inset-bottom, 0px);
+  }
+  .fs-btn { display: grid; place-items: center; padding: 0; }
+
+  /* -------------------------------------------------- header: loose buttons over the art */
+  :root[data-theme] .page--stage .topbar {
+    position: absolute;
+    inset: 8px calc(8px + var(--sr)) auto calc(8px + var(--sl));
+    z-index: 5;
+    padding: 0;
+    gap: 6px;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    pointer-events: none;
+  }
+  :root .page--stage .topbar > *, :root .page--stage .topbar__nav > * { pointer-events: auto; }
+  :root .page--stage .topbar__nav { pointer-events: none; }
+  :root .page--stage .topbar .brand { display: none; }
+  :root .page--stage .topbar .btn-icon { width: 36px; height: 36px; }
+  :root .page--stage .topbar .link-btn--help { min-height: 34px; padding: 4px 10px; }
+
+  /* -------------------------------------------------- episodes */
+  .stage2__turn { width: 40px; height: 56px; top: 50%; border: 3px solid #000; }
+  .stage2__turn--prev { left: var(--sl); }
+  .stage2__turn--next { right: var(--sr); }
+  .stage2__strip { top: 6px; padding: 3px; max-width: calc(100% - 250px - var(--sl) - var(--sr)); }
+  .stage2__strip ol { gap: 4px; }
+  .mini2 { width: 60px; height: 36px; }
+  .mini2 span { padding: 1px 4px; font-size: 12px; }
+  .mini2 b { font-size: 12px; }
+  .mini2--end { width: 48px; }
+  .mini2--end span i { font-size: 11px; }
+  .mini2[aria-current='true'] { outline-width: 3px; }
+  .cap2 {
+    left: calc(8px + var(--sl));
+    right: calc(8px + var(--sr));
+    bottom: max(8px, var(--sb));
+    padding: 5px 6px 5px 12px;
+    column-gap: 14px;
+  }
+  .cap2__title { font-size: 17px; margin: 0; }
+  .cap2__sum { font-size: 12px; line-height: 1.25; max-width: none; }
+  .cap2__meta { flex-wrap: nowrap; }
+  .cap2 .btn--big { min-height: 36px; }
+
+  /* -------------------------------------------------- home: the rack gets the header's height */
+  .issues { padding: 6px calc(14px + var(--sr)) max(6px, var(--sb)) calc(14px + var(--sl)); }
+  .issues__under { padding-top: 5px; }
+
+  /* -------------------------------------------------- player: controls in a column on the left */
+  .player { grid-template-rows: minmax(0, 1fr); position: relative; }
+  .player__bar { display: contents; }
+  .player__title, .player__theme { display: none; }
+  :root .player__bar > .btn-icon {
+    position: absolute;
+    z-index: 5;
+    left: calc(6px + var(--sl));
+    width: 36px;
+    height: 36px;
+    margin: 0;
+  }
+  :root .player__bar > .btn-icon:first-child { top: 8px; }
+  :root .player__bar > .btn-icon--help { top: 50px; }
+  :root .player__bar > .fs-btn { bottom: max(8px, var(--sb)); }
+  .player__stage {
+    grid-row: 1;
+    padding: 5px calc(6px + var(--sr)) max(5px, var(--sb)) calc(6px + var(--sl));
+  }
+  .filmrow { grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 6px; }
+  .navbtn { width: 36px; height: 36px; }
+  .choice { grid-template-columns: 36px minmax(0, 1.25fr) minmax(220px, 1fr); }
+  .result { grid-template-columns: 36px minmax(0, 1fr); }
+  /* progress dots: upright, under the "next" button */
+  .player .dots {
+    display: flex;
+    position: absolute;
+    z-index: 5;
+    right: calc(6px + var(--sr));
+    bottom: max(8px, var(--sb));
+    width: 36px;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .player:has([data-phase='choice'], [data-phase='result']) .dots { display: none; }
+  .player .dot { width: 7px; height: 7px; border-width: 1.5px; }
+  :root .player__bar > .btn-icon:not(.btn-icon--help) { border: 1px solid rgba(255, 255, 255, 0.45); }
+
+  /* the buttons stay in view while the explanation scrolls behind them */
+  .result__card { padding-bottom: 0; }
+  .result__actions {
+    position: sticky;
+    bottom: 0;
+    flex-flow: row nowrap;
+    margin-top: 0.6rem;
+    padding: 6px 0;
+    background: var(--card, #fff);
+    border-top: 2px solid var(--ink);
+  }
+
+  :root .result__actions .btn {
+    order: 0;
+    flex: 0 1 auto;
+    width: auto;
+    min-height: 34px;
+    padding: 4px 12px;
+    font-size: 13px;
+    line-height: 1.15;
+  }
+  :root .result__actions .btn--next { margin-left: auto; }
+
+  /* -------------------------------------------------- pop-ups: fit without scrolling where possible */
+  .modal { max-height: calc(100% - 12px); }
+  .modal .modal__panel { padding: 12px 18px; font-size: 14px; line-height: 1.35; }
+  .modal h2 { margin: 0 0 4px; font-size: 18px; }
+  .modal p { margin: 0 0 6px; font-size: 14px; line-height: 1.35; }
+  .homesteps { margin: 0; }
+  .homesteps li { margin-bottom: 4px; }
+  .modal .modal__close { margin-top: 4px; }
+}

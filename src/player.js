@@ -8,6 +8,7 @@ import { ui, t, tx, escapeHtml, asset } from './content.js';
 import { getCaseProgress, recordChoice, introSeen, markIntroSeen } from './progress.js';
 import { frameHtml as drawFrame, fitBubbles as fitIn, cameraTransform } from './comic.js';
 import { themeButtonHtml, bindThemeButtons } from './theme.js';
+import { fullscreenButtonHtml, bindFullscreenButtons } from './fullscreen.js';
 import { trackFirstChoice } from './analytics.js';
 
 const LETTERS = ['А', 'Б', 'В', 'Г', 'Д', 'Е'];
@@ -42,6 +43,7 @@ export function mountPlayer(root, opts) {
       <ol class="dots" aria-hidden="true"></ol>
       <span class="player__theme"></span>
       <button class="btn-icon btn-icon--help" data-modal="help" aria-label="${escapeHtml(ui('help'))}">?</button>
+      ${fullscreenButtonHtml()}
     </header>
     <div class="player__stage"></div>
     <div class="rotate-hint" role="dialog" aria-modal="true">
@@ -56,6 +58,7 @@ export function mountPlayer(root, opts) {
   const stage = root.querySelector('.player__stage');
   const dotsEl = root.querySelector('.dots');
   root.querySelector('[data-modal]').addEventListener('click', () => openModal('help'));
+  bindFullscreenButtons(root);
   const themeSlot = root.querySelector('.player__theme');
   const mountTheme = () => {
     themeSlot.innerHTML = themeButtonHtml('theme-btn--player');

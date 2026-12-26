@@ -12,6 +12,7 @@ import { state, loadConfig, setLanguage, ui, t, tx, escapeHtml, universeList, lo
 import { getCaseProgress, resetProgress } from './progress.js';
 import { mountPlayer } from './player.js';
 import { applyDefaultTheme, themeButtonHtml, bindThemeButtons } from './theme.js';
+import { fullscreenButtonHtml, bindFullscreenButtons } from './fullscreen.js';
 import { initAnalytics } from './analytics.js';
 
 const app = document.getElementById('app');
@@ -58,6 +59,7 @@ function topbar({ back } = {}) {
   return `
   <header class="topbar">
     ${back ? `<a class="btn-icon" href="#${back}" aria-label="${escapeHtml(ui('back'))}">←</a>` : ''}
+    ${fullscreenButtonHtml()}
     <a class="brand" href="#/">
       <span class="brand__mark" aria-hidden="true"></span>
       <span class="brand__name">${tx(state.config.site.title)}</span>
@@ -114,6 +116,7 @@ function page(inner, opts = {}) {
 function bindChrome() {
   app.querySelectorAll('[data-modal]').forEach((b) => b.addEventListener('click', () => openModal(b.dataset.modal)));
   bindThemeButtons(app, route);
+  bindFullscreenButtons(app);
   const sel = app.querySelector('.lang');
   if (sel) sel.addEventListener('change', async () => {
     await setLanguage(sel.value);
